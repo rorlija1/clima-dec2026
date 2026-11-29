@@ -216,13 +216,15 @@ plt.box(False)
 
 :::{.column}
 
- * individual, painstaking processing
+:::{.fragment}
+... is often a pain
+:::
+
 
 :::{.fragment}
- * or if the data is processed, it is:
-    * private
-    * (down)loaded eagerly
-    * not versioned, hashed, content-addressable
+ * private
+ * (down)loaded eagerly
+ * not versioned or content-addressable
 :::
 
 :::
@@ -283,16 +285,11 @@ but at least they're checksummed
  * [zarr](https://zarr.dev/) format on a publicly available [object store](https://docs.dkrz.de/doc/datastorage/swift/index.html)
 :::
 
-:::{.fragment}
- * versioned and reproducible processing
-:::
-
 ![](static/zarr-logo.png){height=52px fig-align='center'}
 
 [^2]: R. P. Abernathey et al. (2021). [Cloud-Native Repositories for Big Scientific Data](https://doi.org/10.1109/MCSE.2021.3059437), Computing in Science & Engineering.
 
-## continuously-growing datasets
-
+## a continuously-growing observational record
 
 :::{.columns}
 
@@ -313,11 +310,9 @@ BCO data:
 ```{python3}
 xr.open_mfdataset("**/bco_radar_dataset_*.nc")
 ```
+
 ```{sh}
-ERROR: non-monotonic time axis!
-```
-```{sh}
-ERROR: cannot reindex along dimension 'range' with differing sizes {'range': 200} and {'range': 199}
+ERROR: conflicting sizes: {'range': 200} and {'range': 199}
 ```
 
 an ever-growing (and -changing) record
@@ -335,7 +330,7 @@ an ever-growing (and -changing) record
 :::{.columns}
 
 :::{.column}
- * automated workflows using [Apache Airflow](https://airflow.apache.org)'s direct acyclic graphs (DAGs)
+ * automated workflows managed by [Apache Airflow](https://airflow.apache.org)'s direct acyclic graphs (DAGs)
 
  * each dataset:
    * versioned with its processing code and that of its input datasets -> unique object ID
@@ -363,8 +358,6 @@ flowchart TD
   D --> E[level 3 - multi-sensor products]
 ```
 
-# datasets: a tasting menu
-
 ## data access
 
 ```{python}
@@ -379,7 +372,11 @@ print(len(list(cat.BCO)))
 pprint(list(cat.BCO), width=120, compact=True)
 ```
 
-## surface meteorology
+# datasets: a tasting menu
+
+# surface meteorology
+
+## temperature
 
 
 ```{python}
@@ -396,7 +393,7 @@ sfc = cat.BCO.surfacemet(time="P1D").to_dask()
 sfc.ta.plot(**line_args)
 ```
 
-## surface meteorology {transition=none}
+## wind
 
 ```{python}
 #| echo: true
@@ -446,7 +443,9 @@ plt.xlabel("time", **axis_labels)
 plt.ylabel("rolling rain / mm h-1");
 ```
 
-## cloud atlas
+# cloud atlas
+
+## the means
 
 ```{python}
 #| echo: true
@@ -460,9 +459,10 @@ plt.legend()
 plt.show()
 ```
 
-## cloud atlas
+## the record
 
 ```{python}
+#| echo: true
 ds.Z.plot(y="alt", robust=True, cmap="Blues_r", vmin=-60, vmax=35, add_colorbar=False)
 plt.title(None)
 plt.gca().yaxis.set_visible(False)
@@ -470,7 +470,7 @@ plt.gca().set_facecolor("white")
 plt.show()
 ```
 
-## cloud atlas
+## finer scales
 
 ```{python}
 Z = cat.BCO.cloudradar(time="raw").to_dask().Z.sel(alt=slice(None, 15000))
@@ -493,7 +493,7 @@ plt.title(None);
 trade cumulus
 :::
 
-## a short tour: cloud atlas
+## finer scales
 
 ```{python}
 choice = np.datetime64("2024-10-13T11:30")
@@ -515,7 +515,7 @@ plt.title(None);
 stratiform anvil
 :::
 
-## cloud atlas
+## finer scales
 
 ```{python}
 choice = np.datetime64("2026-10-11T10:45")
@@ -537,7 +537,7 @@ plt.title(None);
 deep convection
 :::
 
-## cloud atlas
+## finer scales
 
 ```{python}
 choice = np.datetime64("2024-10-16T08:25")
@@ -559,7 +559,7 @@ plt.title(None);
 congestus
 :::
 
-## cloud atlas
+## finer scales
 
 ```{python}
 choice = np.datetime64("2026-04-05T21:40")
@@ -616,7 +616,7 @@ plt.xlabel("time", **axis_labels)
 plt.legend();
 ```
 
-## <span style="color: #CE3072;">missing</span> high clouds
+## <span style="color: #CE3072;">missing</span>: high clouds
 
 ```{python}
 ds = cat.BCO.cloudradar(time="P1D").to_dask()
@@ -627,7 +627,7 @@ plt.gca().yaxis.set_visible(False)
 plt.show()
 ```
 
-## <span style="color: #CE3072;">missing</span> high clouds
+## <span style="color: #CE3072;">missing</span>: high clouds
 
 ```{python}
 ds2 = cat.BCO.cloudradar(time="PT1H").to_dask()
@@ -680,9 +680,9 @@ plt.show()
 :::{.columns}
 
 :::{.column}
- * warm SSTs & upper-level subsidence
+ * upper-level convergence
  * dry upper levels (chicken or egg?)
- * warm air cannot entrain as much (?)
+ * warm air at surface cannot rise (?)
 :::
 
 :::{.column}
@@ -864,7 +864,7 @@ ceilometer
 :::{.columns}
 
 :::{.column}
-sea snake
+![sea snake](static/seasnake.JPG)
 :::
 
 :::{.column}
@@ -885,7 +885,7 @@ sea snake
  * curious about:
    * p3 and the model!
    * run the bubble with CliMA?
-   * AI, ML?
+   * AI + ML?
    * model output formats and storage?
    * strong scaling vs ICON?
    * convection (parameterization)?
