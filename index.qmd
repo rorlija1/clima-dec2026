@@ -465,7 +465,7 @@ plt.show()
 #| echo: true
 ds.Z.plot(y="alt", robust=True, cmap="Blues_r", vmin=-60, vmax=35, add_colorbar=False)
 plt.title(None)
-plt.gca().yaxis.set_visible(False)
+plt.ylabel("alt / m", **axis_labels)
 plt.gca().set_facecolor("white")
 plt.show()
 ```
@@ -623,7 +623,7 @@ ds = cat.BCO.cloudradar(time="P1D").to_dask()
 ds.Z.plot(y="alt", robust=True, cmap="Blues_r", vmin=-60, vmax=35, add_colorbar=False)
 plt.title(None)
 plt.gca().set_facecolor("white")
-plt.gca().yaxis.set_visible(False)
+plt.ylabel("alt / m", **axis_labels)
 plt.show()
 ```
 
@@ -634,7 +634,7 @@ ds2 = cat.BCO.cloudradar(time="PT1H").to_dask()
 ds2.Z.sel(time=slice("2023-12", "2024-03")).plot(y="alt", robust=True, cmap="Blues_r", vmin=-60, vmax=35, add_colorbar=False)
 plt.title(None)
 plt.gca().set_facecolor("white")
-plt.gca().yaxis.set_visible(False)
+plt.ylabel("alt / m", **axis_labels)
 plt.show()
 ```
 
@@ -682,7 +682,6 @@ plt.show()
 :::{.column}
  * upper-level convergence
  * dry upper levels (chicken or egg?)
- * warm air at surface cannot rise (?)
 :::
 
 :::{.column}
@@ -877,8 +876,6 @@ ceilometer
 
 :::
 
-# Thanks!
-
 ## P.S.
 
  * [TCO data](https://tcodata.mpimet.mpg.de), [ORCESTRA data](https://browser.orcestra-campaign.org/), [model data](https://easy.gems.dkrz.de/)
@@ -889,6 +886,8 @@ ceilometer
    * model output formats and storage?
    * strong scaling vs ICON?
    * convection (parameterization)?
+
+# Thanks!
 
 ## extra: trough in subtropical westerly jet
 
