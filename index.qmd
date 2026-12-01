@@ -691,7 +691,7 @@ plt.show()
     * moisture advection
     * relative humidity (in temperature space)
     * other drivers of cirrus cloud amount
-    * opposite synoptic state
+    * different synoptic state
 :::
 
 :::
